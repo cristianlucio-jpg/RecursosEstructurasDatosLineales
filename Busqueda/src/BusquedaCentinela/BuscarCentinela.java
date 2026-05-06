@@ -11,15 +11,19 @@ package BusquedaCentinela;
 public class BuscarCentinela {
     public int buscar(int [] arreglo, int valorBuscar){
         int capacidad = arreglo.length;
-        
         int ultimo = arreglo[capacidad-1];
-        
         arreglo[capacidad-1] = valorBuscar;
+
         int i=0;
+        int comparaciones = 0;
         while(arreglo[i] != valorBuscar){
             i++;
+            comparaciones++;
         }
+
         arreglo[capacidad-1] = ultimo;
+        Main.comparaciones = comparaciones; // guardar comparaciones en Main
+
         if (i<capacidad-1 || ultimo == valorBuscar) {
             return i;
         }else{
@@ -27,3 +31,5 @@ public class BuscarCentinela {
         }
     }
 }
+
+

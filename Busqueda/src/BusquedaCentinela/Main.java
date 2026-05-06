@@ -5,7 +5,7 @@
 package BusquedaCentinela;
 
 import java.util.Arrays;
-import java.util.Scanner;
+import java.util.Random;
 
 /**
  *
@@ -13,28 +13,48 @@ import java.util.Scanner;
  */
 public class Main {
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String[] args) {
-          //Construir un conjunto de datosdesordenados
-        int [] arregloDatos = {2,4,5,63,2,3,46,75,4,1,9};
-        System.out.println("Arreglo de datos para buscar"+Arrays.toString(arregloDatos));
-        //aplico método de busqueda secuencial
-        
-        Scanner escribir = new Scanner(System.in);
-        System.out.println("Número a buscar: ");
-        int datoBuscar = escribir.nextInt();
-        
-        //Buscar un dato con busqueda centinela, colocar al final el valor a buscar
-        BuscarCentinela buscador = new BuscarCentinela();
-        int indice = buscador.buscar(arregloDatos, datoBuscar);
-        if (indice != -1) {
-            System.out.println("EL valor se encuentra en la posición "+indice);
-        }else{
-            System.out.println("El valor no se encuentra en el arreglo");
-        }
-        
+    public static int comparaciones = 0;
+
+    public static void medirCaso(String nombreCaso, int[] arreglo, int valorBuscar, BuscarCentinela buscador) {
+        Runtime runtime = Runtime.getRuntime();
+        long inicio = System.nanoTime();
+        int indice = buscador.buscar(arreglo, valorBuscar);
+        long fin = System.nanoTime();
+        long memoriaUsada = runtime.totalMemory() - runtime.freeMemory();
+
+        System.out.println(nombreCaso + ":");
+        System.out.println("Valor buscado: " + valorBuscar);
+        System.out.println("Tiempo: " + (fin - inicio) + " ns");
+        System.out.println("Memoria usada: " + memoriaUsada + " bytes");
+        System.out.println("Comparaciones: " + comparaciones);
+        System.out.println("Resultado: " + (indice != -1 ? "Encontrado en posición " + indice : "No encontrado"));
+        System.out.println();
     }
-    
+
+    public static void main(String[] args) {
+        Random random = new Random();
+
+        // Generar un arreglo aleatorio de tamaño 20 con valores entre 1 y 100
+        int[] arregloDatos = new int[20];
+        for (int i = 0; i < arregloDatos.length; i++) {
+            arregloDatos[i] = random.nextInt(100) + 1;
+        }
+
+        System.out.println("Arreglo de datos para buscar " + Arrays.toString(arregloDatos));
+
+        // Generar automáticamente un número aleatorio para buscar
+        int datoBuscar = arregloDatos[random.nextInt(arregloDatos.length)];
+        System.out.println("Número a buscar (aleatorio): " + datoBuscar);
+
+        BuscarCentinela buscador = new BuscarCentinela();
+
+        medirCaso("Mejor caso", arregloDatos, datoBuscar, buscador);
+        medirCaso("Promedio caso", arregloDatos, datoBuscar, buscador);
+        medirCaso("Peor caso", arregloDatos, -999, buscador);
+    }
 }
+
+
+
+
+
